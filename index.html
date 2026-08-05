@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Letter For You 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ffb6c1;
+            --deep-pink: #d87093;
+            --soft-blush: #fff0f3;
+            --accent-rose: #ff85a1;
+            --text-dark: #4a3b4c;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(216, 112, 147, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Letter Styling */
+        .letter-paper {
+            width: 100%;
+            max-width: 600px;
+            min-height: 520px;
+            background: var(--white);
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            position: relative;
+            border: 1px solid #ffccd5;
+            background-image: 
+                radial-gradient(#ffccd5 15%, transparent 16%),
+                radial-gradient(#ffccd5 15%, transparent 16%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+            background-color: #fffbfc;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Choose your font style here: modern, classic, or handwritten */
+        .letter-paper.modern { font-family: 'Quicksand', sans-serif; }
+        .letter-paper.classic { font-family: 'Playfair Display', serif; }
+        .letter-paper.handwritten { font-family: 'Dancing Script', cursive; font-size: 1.5rem; }
+
+        .letter-header-output {
+            font-weight: 600;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .letter-body-output {
+            white-space: pre-wrap;
+            line-height: 1.8;
+            flex-grow: 1;
+            margin-bottom: 20px;
+        }
+
+        .letter-image-output {
+            margin: 15px 0;
+            text-align: center;
+            display: none;
+        }
+
+        .letter-image-output img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 10px;
+            border: 2px solid #ffd1dc;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .letter-footer-output {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .love-seal {
+            position: absolute;
+            bottom: 30px;
+            left: 40px;
+            width: 50px;
+            height: 50px;
+            background: var(--accent-rose);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(255, 133, 161, 0.4);
+        }
+
+        /* Envelope Styles */
+        #recipientView {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 380px;
+            height: 250px;
+            background: #ffb6c1;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 15px 35px rgba(216, 112, 147, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 190px solid transparent;
+            border-right: 190px solid transparent;
+            border-top: 130px solid #ff85a1;
+            transform-origin: top;
+            transition: transform 0.6s ease 0.2s, z-index 0.2s;
+            z-index: 3;
+        }
+
+        .envelope-pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 190px solid #ffccd5;
+            border-right: 190px solid #ffccd5;
+            border-bottom: 130px solid #ffb6c1;
+            border-radius: 0 0 15px 15px;
+            z-index: 2;
+        }
+
+        .envelope-seal-btn {
+            position: absolute;
+            top: 100px;
+            z-index: 4;
+            background: #d87093;
+            color: white;
+            border: 3px solid white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, background 0.3s;
+        }
+
+        .envelope-seal-btn:hover {
+            transform: scale(1.1);
+            background: #c75b7f;
+        }
+
+        .envelope-instruction {
+            margin-top: 25px;
+            font-size: 1.2rem;
+            color: var(--deep-pink);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+
+        .opened-letter-container {
+            display: none;
+            width: 100%;
+            animation: slideUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes slideUp {
+            0% { transform: translateY(100px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }   
+
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.open .envelope-seal-btn {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="recipientView">
+        <div id="envelopeContainer" class="envelope-wrapper" onclick="openEnvelope()">
+            <div class="envelope-flap"></div>
+            <div class="envelope-pocket"></div>
+            <button class="envelope-seal-btn" title="Click to break seal">💌</button>
+        </div>
+        <div id="envelopeInstruction" class="envelope-instruction">Tap the heart seal to open your letter...</div>
+
+        <div id="openedLetter" class="opened-letter-container">
+            <div id="recipientPaper" class="letter-paper modern">
+                <div>
+                    <div class="letter-header-output" id="recSalutation"></div>
+                    <div class="letter-body-output" id="recMessage"></div>
+                    <div id="recImageContainer" class="letter-image-output">
+                        <img id="recImage" src="" alt="Memory">
+                    </div>
+                </div>
+                <div>
+                    <div class="letter-footer-output">
+                        <div id="recSignoff"></div>
+                        <div id="recSender" style="margin-top: 5px; font-size: 1.2rem;"></div>
+                    </div>
+                </div>
+                <div class="love-seal">💖</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // EDIT YOUR LETTER DETAILS DIRECTLY HERE:
+        // ==========================================
+        const letterData = {
+            salutation: "To my Dearest Inggeng,",
+            message: "I just want to tell you how grateful I am towards you, for making me a better person, not just for our relationship but also for myself, you've taught me many things one thing is you taught me how to fold clothes, you taught me to love myself and I'm grateful for that. You've done so many things for me, and I can't thank you enough, and I apologize for my shortcomings and for being messy sometimes, well, considering how I'm these past few weeks, I really am a mess, and I hope that even on our bad days we would always choose each other and be there for each other. And I just want you to know just how big of an impact you've made in my life just within these past few months, I know it's not that long, but you've done so many things that helped me grow, because of that I've never been this motivated to change myself for the better, not just for me but for us, I also want you to know just how lucky I am to be able to be here with you, so i hope that you won't go anywhere, I want you, I want us to last forever, I know that we are still young to talk about forever but I'm sure of you na, I'm sure of us, I hope you know just how much I love and adore you and just how much you mean to me, kaya naman I hope na you still feel my love for you and I hope that it's not suffocating you in any way possible, I hope that the love that I've been giving you is gentle enough to make you feel safe and loved. I'll always be here kahit anong mangyare and my love for you wouldn't change, the only change will be that I will love you even more and even deeper than I did today and yesterday. I love you so much madam inggeng!",
+            imageUrl: "collage.png", // Paste an image link here if you want one (e.g., "https://imgur.com/...jpg") Leave empty "" if no image.
+            signoff: "With all my love,",
+            sender: "Your Andre Alagain",
+            fontStyle: "handwritten" // Options: "modern", "classic", or "handwritten"
+        };
+        // ==========================================
+
+        // Automatically loads your hardcoded data onto the page
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('recSalutation').textContent = letterData.salutation;
+            document.getElementById('recMessage').textContent = letterData.message;
+            document.getElementById('recSignoff').textContent = letterData.signoff;
+            document.getElementById('recSender').textContent = letterData.sender;
+            document.getElementById('recipientPaper').className = `letter-paper ${letterData.fontStyle}`;
+
+            if (letterData.imageUrl && letterData.imageUrl.trim() !== "") {
+                document.getElementById('recImage').src = letterData.imageUrl;
+                document.getElementById('recImageContainer').style.display = 'block';
+            }
+        });
+
+        // Envelope Opening Animation
+        function openEnvelope() {
+            const envelopeContainer = document.getElementById('envelopeContainer');
+            const envelopeInstruction = document.getElementById('envelopeInstruction');
+            const openedLetter = document.getElementById('openedLetter');
+
+            envelopeContainer.classList.add('open');
+            envelopeInstruction.style.display = 'none';
+
+            setTimeout(() => {
+                envelopeContainer.style.display = 'none';
+                openedLetter.style.display = 'block';
+            }, 500);
+        }
+    </script>
+</body>
+</html>
